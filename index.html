@@ -38,7 +38,9 @@
         --gold-soft: #f7ecd2;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -203,12 +205,11 @@
       id="stage-root"
       class="relative w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-black/75"
     >
-      <!-- Background Prewedding Video + Fallback Photo + Transparent Black Overlay + Starlight Canvas -->
-
+      <!-- Background Prewedding Video + Transparent Black Overlay + Starlight Canvas -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <video
           id="bg-prewedding-video"
-          class="hidden w-full h-full object-cover opacity-80 transition-opacity duration-1000"
+          class="w-full h-full object-cover opacity-0 transition-opacity duration-700"
           muted
           playsinline
           preload="auto"
@@ -492,13 +493,12 @@
 
       // ==================== PREWEDDING VIDEO BACKGROUND HANDLER (SLOW MOTION + 53s FROM 00:04) ====================
       const bgVideo = document.getElementById("bg-prewedding-video");
-      const bgPhoto = document.getElementById("bg-mood-photo");
       const VIDEO_START_SEC = 4;
       const VIDEO_CLIP_DURATION = 53;
       const VIDEO_END_SEC = VIDEO_START_SEC + VIDEO_CLIP_DURATION;
       const SLOW_MO_RATE = 0.62;
       let sequenceFinished = false;
-      let sequenceStarted = false;
+      let hasSeekedInitial = false;
 
       function applySlowMotion() {
         if (!bgVideo) return;
@@ -508,16 +508,38 @@
         } catch (e) {}
       }
 
-      function seekPreweddingToStart() {
+      function seekPreweddingToStart(force = false) {
         if (!bgVideo) return;
-        const targetStart =
+        if (hasSeekedInitial && !force) return;
+        if (
           Number.isFinite(bgVideo.duration) &&
           bgVideo.duration > VIDEO_START_SEC
-            ? VIDEO_START_SEC
-            : 0;
-        try {
-          bgVideo.currentTime = targetStart;
-        } catch (e) {}
+        ) {
+          try {
+            bgVideo.currentTime = VIDEO_START_SEC;
+            hasSeekedInitial = true;
+          } catch (e) {}
+        }
+      }
+
+      function revealVideoSmoothly() {
+        if (!bgVideo) return;
+        bgVideo.classList.remove("opacity-0");
+        bgVideo.classList.add("opacity-80");
+      }
+
+      function startVideoPlayback() {
+        if (!bgVideo || sequenceFinished) return;
+        applySlowMotion();
+        seekPreweddingToStart(false);
+        bgVideo
+          .play()
+          .then(() => {
+            revealVideoSmoothly();
+          })
+          .catch(() => {
+            revealVideoSmoothly();
+          });
       }
 
       function initPreweddingVideo() {
@@ -527,15 +549,26 @@
 
         bgVideo.addEventListener("loadedmetadata", () => {
           applySlowMotion();
-          seekPreweddingToStart();
+          seekPreweddingToStart(true);
+          startVideoPlayback();
         });
 
         bgVideo.addEventListener("loadeddata", () => {
           applySlowMotion();
+          revealVideoSmoothly();
+        });
+
+        bgVideo.addEventListener("canplay", () => {
+          applySlowMotion();
+          revealVideoSmoothly();
+          if (bgVideo.paused && !sequenceFinished) {
+            bgVideo.play().catch(() => {});
+          }
         });
 
         bgVideo.addEventListener("play", () => {
           applySlowMotion();
+          revealVideoSmoothly();
         });
 
         bgVideo.addEventListener("timeupdate", () => {
@@ -552,28 +585,12 @@
           }
         });
 
-        bgVideo.addEventListener(
-          "canplay",
-          () => {
-            bgVideo.classList.remove("hidden");
-            if (bgPhoto) bgPhoto.classList.add("hidden");
-            applySlowMotion();
-            if (sequenceStarted && !sequenceFinished) {
-              if (bgVideo.currentTime < VIDEO_START_SEC) {
-                seekPreweddingToStart();
-              }
-              bgVideo.play().catch(() => {});
-            }
-          },
-          { once: true }
-        );
-
         bgVideo.addEventListener("error", () => {
-          bgVideo.classList.add("hidden");
-          if (bgPhoto) bgPhoto.classList.remove("hidden");
+          bgVideo.classList.add("opacity-0");
         });
 
         bgVideo.load();
+        startVideoPlayback();
       }
 
       initPreweddingVideo();
@@ -653,7 +670,6 @@
             updateMuteButtonUI();
           })
           .catch(() => {
-            // Keep playback timeline alive silently if browser blocks audible autoplay prior to gesture
             bgMusic.muted = true;
             bgMusic.volume = 0;
             bgMusic.play().catch(() => {});
@@ -753,7 +769,6 @@
       window.addEventListener("keydown", enableSoundIfBlocked);
 
       // ==================== STARLIGHT & GOLD DUST CANVAS ====================
-
       (function initStars() {
         const canvas = document.getElementById("starlight-canvas");
         const ctx = canvas.getContext("2d");
@@ -808,7 +823,6 @@
 
       function play45SecondSequence() {
         if (mainTimeline) mainTimeline.kill();
-        sequenceStarted = true;
         sequenceFinished = false;
 
         if (bgMusic && bgMusic.paused) {
@@ -816,11 +830,7 @@
           autoplayAudioOnPageOpen();
         }
 
-        if (bgVideo && !bgVideo.classList.contains("hidden")) {
-          seekPreweddingToStart();
-          applySlowMotion();
-          bgVideo.play().catch(() => {});
-        }
+        startVideoPlayback();
 
         const detailsCard = document.getElementById("details-card");
         if (detailsCard) detailsCard.classList.add("hidden");
@@ -829,7 +839,6 @@
         gsap.set("#curtain-right", { xPercent: 0, autoAlpha: 1 });
         gsap.set(".story-stage", { autoAlpha: 0, y: 26, scale: 0.985 });
         gsap.set(".story-stage", { className: "story-stage z-10" });
-        if (bgPhoto) gsap.set(bgPhoto, { opacity: 0.65, scale: 1.03 });
 
         const progressTracker = { sec: 0 };
 
@@ -898,15 +907,6 @@
               ease: "sine.out",
             },
             4.55
-          )
-          .to(
-            bgPhoto,
-            {
-              opacity: 0.8,
-              duration: 4.5,
-              ease: "sine.inOut",
-            },
-            0.1
           )
 
           // 2. Scene 1: Save the Date (2.6s -> 11.3s)
@@ -1002,11 +1002,6 @@
             21.1
           )
           .to(
-            bgPhoto,
-            { opacity: 0.85, duration: 2.2, ease: "sine.inOut" },
-            21.1
-          )
-          .to(
             "#scene-3",
             { autoAlpha: 1, y: 0, scale: 1, duration: 1.6, ease: "power2.out" },
             21.1
@@ -1040,11 +1035,6 @@
               document.getElementById("scene-4").classList.add("is-active");
             },
             null,
-            31.4
-          )
-          .to(
-            bgPhoto,
-            { opacity: 0.75, duration: 2.5, ease: "sine.inOut" },
             31.4
           )
           .to(
