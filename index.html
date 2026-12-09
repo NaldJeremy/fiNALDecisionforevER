@@ -8,7 +8,6 @@
     />
     <title>Save The Date — Ronald &amp; Erika</title>
 
-    <!-- Preload Plus Jakarta Sans to trigger download earlier -->
     <link
       rel="preload"
       href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2"
@@ -17,10 +16,8 @@
       crossorigin
     />
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +25,6 @@
       rel="stylesheet"
     />
 
-    <!-- GSAP & Lucide Icons -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -73,7 +69,6 @@
         overflow: visible;
       }
 
-      /* Shimmering Gold Gradient Text */
       .gold-shimmer {
         background: linear-gradient(
           115deg,
@@ -96,7 +91,6 @@
         }
       }
 
-      /* Plain Black Stage Curtains (No Gold Line, No Bow, No Bottom Text) */
       .stage-curtain {
         position: absolute;
         top: 0;
@@ -130,25 +124,6 @@
         right: 0;
       }
 
-      /* Ken Burns Fallback for Mood Photo */
-      @keyframes gentleZoom {
-        0% {
-          transform: scale(1.03) translate3d(0, 0, 0);
-        }
-        50% {
-          transform: scale(1.12) translate3d(-1.5%, -1.2%, 0);
-        }
-        100% {
-          transform: scale(1.03) translate3d(0, 0, 0);
-        }
-      }
-
-      .ken-burns {
-        animation: gentleZoom 53s ease-in-out infinite;
-        will-change: transform;
-      }
-
-      /* Transparent Black Ambient Glow Card */
       .luxury-frame {
         background: linear-gradient(
           160deg,
@@ -168,7 +143,6 @@
         box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.1);
       }
 
-      /* Stage Visibility */
       .story-stage {
         opacity: 0;
         visibility: hidden;
@@ -191,28 +165,25 @@
     </style>
   </head>
   <body>
-    <!-- ==================== LOCAL BACKGROUND AUDIO ==================== -->
     <audio
       id="bg-music"
       src="./assets/music.mp3"
-      autoplay
       preload="auto"
       playsinline
     ></audio>
 
-    <!-- ==================== MAIN STAGE CONTAINER ==================== -->
     <main
       id="stage-root"
       class="relative w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-black/75"
     >
-      <!-- Background Prewedding Video + Transparent Black Overlay + Starlight Canvas -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <video
           id="bg-prewedding-video"
           class="w-full h-full object-cover opacity-0 transition-opacity duration-700"
           muted
           playsinline
-          preload="auto"
+          webkit-playsinline
+          preload="metadata"
         >
           <source src="./assets/prewed.mp4" type="video/mp4" />
         </video>
@@ -225,7 +196,6 @@
         ></canvas>
       </div>
 
-      <!-- Top Minimal Header -->
       <header
         class="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-4 sm:px-6 py-5 pointer-events-none"
       >
@@ -252,12 +222,11 @@
             aria-label="Toggle Mute Audio"
             class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 border border-[#E5C88B]/40 text-[#F7ECD2] backdrop-blur-md hover:border-[#E5C88B] transition cursor-pointer"
           >
-            <i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>
+            <i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>
           </button>
         </div>
       </header>
 
-      <!-- ==================== SCENE 1: SAVE THE DATE ==================== -->
       <section id="scene-1" class="story-stage z-10">
         <div
           class="max-w-xl w-full flex flex-col items-center overflow-visible px-2"
@@ -292,7 +261,6 @@
         </div>
       </section>
 
-      <!-- ==================== SCENE 2: COUPLE NAMES ==================== -->
       <section id="scene-2" class="story-stage z-10">
         <div
           class="max-w-2xl w-full flex flex-col items-center overflow-visible px-2"
@@ -336,7 +304,6 @@
         </div>
       </section>
 
-      <!-- ==================== SCENE 3: DATE, LOCATION & LIVE COUNTDOWN TO FEB 26, 2028 ==================== -->
       <section id="scene-3" class="story-stage z-10">
         <div
           class="luxury-frame s3-anim max-w-md w-full rounded-2xl px-4 sm:px-6 py-6 flex flex-col items-center overflow-visible"
@@ -365,7 +332,6 @@
             BALI &bull; INDONESIA
           </p>
 
-          <!-- Real-Time Timestamp Countdown Grid -->
           <div class="grid grid-cols-4 gap-2 w-full mb-4">
             <div
               class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
@@ -430,7 +396,6 @@
         </div>
       </section>
 
-      <!-- ==================== SCENE 4: WEBSITE & STAY TUNED ==================== -->
       <section id="scene-4" class="story-stage z-10">
         <div>
           <p
@@ -475,7 +440,6 @@
         </div>
       </section>
 
-      <!-- ==================== PLAIN BLACK CURTAINS ONLY ==================== -->
       <div
         id="curtain-system"
         aria-hidden="true"
@@ -489,55 +453,56 @@
     <script>
       lucide.createIcons();
 
-      // ==================== PREWEDDING VIDEO BACKGROUND HANDLER (SLOW MOTION + 53s FROM 00:04) ====================
+      // ==================== PREWEDDING VIDEO BACKGROUND HANDLER ====================
       const bgVideo = document.getElementById("bg-prewedding-video");
       const VIDEO_START_SEC = 4;
       const VIDEO_CLIP_DURATION = 53;
       const VIDEO_END_SEC = VIDEO_START_SEC + VIDEO_CLIP_DURATION;
       const SLOW_MO_RATE = 0.62;
       let sequenceFinished = false;
-      let hasSeekedInitial = false;
+      let videoReadyToSeek = false;
 
       function applySlowMotion() {
         if (!bgVideo) return;
         try {
           bgVideo.defaultPlaybackRate = SLOW_MO_RATE;
-          bgVideo.playbackRate = SLOW_MO_RATE;
+          if (bgVideo.playbackRate !== SLOW_MO_RATE) {
+            bgVideo.playbackRate = SLOW_MO_RATE;
+          }
         } catch (e) {}
       }
 
-      function seekPreweddingToStart(force = false) {
-        if (!bgVideo) return;
-        if (hasSeekedInitial && !force) return;
+      function seekPreweddingToStart() {
+        if (!bgVideo || videoReadyToSeek) return;
         if (
+          bgVideo.readyState >= 2 &&
           Number.isFinite(bgVideo.duration) &&
           bgVideo.duration > VIDEO_START_SEC
         ) {
           try {
             bgVideo.currentTime = VIDEO_START_SEC;
-            hasSeekedInitial = true;
+            videoReadyToSeek = true;
           } catch (e) {}
         }
       }
 
       function revealVideoSmoothly() {
-        if (!bgVideo) return;
+        if (!bgVideo || bgVideo.readyState < 2) return;
         bgVideo.classList.remove("opacity-0");
         bgVideo.classList.add("opacity-80");
       }
 
       function startVideoPlayback() {
         if (!bgVideo || sequenceFinished) return;
+        bgVideo.muted = true;
         applySlowMotion();
-        seekPreweddingToStart(false);
+        seekPreweddingToStart();
         bgVideo
           .play()
           .then(() => {
             revealVideoSmoothly();
           })
-          .catch(() => {
-            revealVideoSmoothly();
-          });
+          .catch(() => {});
       }
 
       function initPreweddingVideo() {
@@ -547,33 +512,38 @@
 
         bgVideo.addEventListener("loadedmetadata", () => {
           applySlowMotion();
-          seekPreweddingToStart(true);
-          startVideoPlayback();
+          seekPreweddingToStart();
         });
 
         bgVideo.addEventListener("loadeddata", () => {
           applySlowMotion();
-          revealVideoSmoothly();
-        });
-
-        bgVideo.addEventListener("canplay", () => {
-          applySlowMotion();
+          seekPreweddingToStart();
           revealVideoSmoothly();
           if (bgVideo.paused && !sequenceFinished) {
             bgVideo.play().catch(() => {});
           }
         });
 
-        bgVideo.addEventListener("play", () => {
+        bgVideo.addEventListener("canplay", () => {
+          applySlowMotion();
+          seekPreweddingToStart();
+          revealVideoSmoothly();
+          if (bgVideo.paused && !sequenceFinished) {
+            bgVideo.play().catch(() => {});
+          }
+        });
+
+        bgVideo.addEventListener("playing", () => {
           applySlowMotion();
           revealVideoSmoothly();
         });
 
-        bgVideo.addEventListener("timeupdate", () => {
-          if (Math.abs(bgVideo.playbackRate - SLOW_MO_RATE) > 0.01) {
-            applySlowMotion();
-          }
+        bgVideo.addEventListener("waiting", () => {
+          // Biarkan starlight canvas tetap terlihat saat mobile buffering
+        });
 
+        bgVideo.addEventListener("timeupdate", () => {
+          applySlowMotion();
           const effectiveEnd = Number.isFinite(bgVideo.duration)
             ? Math.min(VIDEO_END_SEC, bgVideo.duration)
             : VIDEO_END_SEC;
@@ -584,11 +554,11 @@
         });
 
         bgVideo.addEventListener("error", () => {
+          bgVideo.classList.remove("opacity-80");
           bgVideo.classList.add("opacity-0");
         });
 
         bgVideo.load();
-        startVideoPlayback();
       }
 
       initPreweddingVideo();
@@ -633,46 +603,52 @@
       updateWeddingCountdown();
       setInterval(updateWeddingCountdown, 1000);
 
-      // ==================== LOCAL AUDIO ENGINE (./assets/music.mp3, AUTOPLAY FROM 00:00, FADE OUT AT 53s) ====================
+      // ==================== LOCAL AUDIO ENGINE ====================
       const bgMusic = document.getElementById("bg-music");
       const btnSound = document.getElementById("btn-sound");
       const TARGET_MUSIC_VOLUME = 0.8;
-      let isAudioMuted = false;
-      let autoplayAttempted = false;
+      let isAudioMuted = true;
       let audioFadeTween = null;
 
       function updateMuteButtonUI() {
         if (!btnSound) return;
-        const showUnmuted =
+        const isPlayingAudibly =
           !isAudioMuted && bgMusic && !bgMusic.muted && !bgMusic.paused;
-        btnSound.innerHTML = showUnmuted
+        btnSound.innerHTML = isPlayingAudibly
           ? '<i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>'
           : '<i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>';
         lucide.createIcons();
       }
 
-      function autoplayAudioOnPageOpen() {
-        if (!bgMusic || sequenceFinished || autoplayAttempted) return;
-        autoplayAttempted = true;
+      function setAudiblePlayback(shouldPlay) {
+        if (!bgMusic) return;
         if (audioFadeTween) {
           audioFadeTween.kill();
           audioFadeTween = null;
         }
-        bgMusic.currentTime = 0;
-        bgMusic.muted = isAudioMuted;
-        bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
-
-        bgMusic
-          .play()
-          .then(() => {
-            updateMuteButtonUI();
-          })
-          .catch(() => {
-            bgMusic.muted = true;
-            bgMusic.volume = 0;
-            bgMusic.play().catch(() => {});
-            updateMuteButtonUI();
-          });
+        if (shouldPlay) {
+          isAudioMuted = false;
+          bgMusic.muted = false;
+          bgMusic.volume = TARGET_MUSIC_VOLUME;
+          if (bgMusic.ended) {
+            bgMusic.currentTime = 0;
+          }
+          bgMusic
+            .play()
+            .then(() => {
+              updateMuteButtonUI();
+            })
+            .catch(() => {
+              isAudioMuted = true;
+              bgMusic.muted = true;
+              updateMuteButtonUI();
+            });
+        } else {
+          isAudioMuted = true;
+          bgMusic.muted = true;
+          bgMusic.volume = 0;
+          updateMuteButtonUI();
+        }
       }
 
       function stopMusicSmoothly(atTime, fadeDuration = 3.5) {
@@ -680,7 +656,8 @@
         const fadeStart = Math.max(0, atTime - fadeDuration);
         mainTimeline.call(
           () => {
-            if (!bgMusic || bgMusic.paused || bgMusic.muted) return;
+            if (!bgMusic || bgMusic.paused || bgMusic.muted || isAudioMuted)
+              return;
             if (audioFadeTween) audioFadeTween.kill();
             audioFadeTween = gsap.to(bgMusic, {
               volume: 0,
@@ -699,7 +676,7 @@
             }
             bgMusic.pause();
             bgMusic.currentTime = 0;
-            bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
+            bgMusic.volume = TARGET_MUSIC_VOLUME;
             updateMuteButtonUI();
           },
           null,
@@ -708,63 +685,39 @@
       }
 
       if (bgMusic) {
-        bgMusic.volume = TARGET_MUSIC_VOLUME;
+        bgMusic.muted = true;
+        bgMusic.volume = 0;
         bgMusic.addEventListener("play", updateMuteButtonUI);
         bgMusic.addEventListener("pause", updateMuteButtonUI);
         bgMusic.addEventListener("volumechange", updateMuteButtonUI);
         bgMusic.addEventListener("ended", updateMuteButtonUI);
-        bgMusic.addEventListener("canplay", () => {
-          if (!sequenceFinished && bgMusic.paused) {
-            autoplayAttempted = false;
-            autoplayAudioOnPageOpen();
-          }
-        });
+
+        // Coba mulai autoplay bersuara sekali saat dimuat; jika diblokir, tetap diam sampai user klik/tap
+        bgMusic
+          .play()
+          .then(() => {
+            bgMusic.muted = false;
+            bgMusic.volume = TARGET_MUSIC_VOLUME;
+            isAudioMuted = false;
+            updateMuteButtonUI();
+          })
+          .catch(() => {
+            bgMusic.muted = true;
+            bgMusic.volume = 0;
+            isAudioMuted = true;
+            updateMuteButtonUI();
+          });
       }
 
       if (btnSound) {
         btnSound.addEventListener("click", function (e) {
           e.stopPropagation();
           if (!bgMusic) return;
-          if (audioFadeTween) {
-            audioFadeTween.kill();
-            audioFadeTween = null;
-          }
-
-          if (!isAudioMuted && !bgMusic.muted && !bgMusic.paused) {
-            isAudioMuted = true;
-            bgMusic.muted = true;
-            bgMusic.volume = 0;
-            updateMuteButtonUI();
-          } else {
-            isAudioMuted = false;
-            if (sequenceFinished || bgMusic.ended) {
-              bgMusic.currentTime = 0;
-            }
-            bgMusic.muted = false;
-            bgMusic.volume = TARGET_MUSIC_VOLUME;
-            bgMusic.play().catch(() => {});
-            updateMuteButtonUI();
-          }
+          const isCurrentlyAudible =
+            !isAudioMuted && !bgMusic.muted && !bgMusic.paused;
+          setAudiblePlayback(!isCurrentlyAudible);
         });
       }
-
-      function enableSoundIfBlocked() {
-        if (sequenceFinished || isAudioMuted || !bgMusic) return;
-        if (bgMusic.muted || bgMusic.paused) {
-          bgMusic.muted = false;
-          bgMusic.volume = TARGET_MUSIC_VOLUME;
-          bgMusic.play().catch(() => {});
-          updateMuteButtonUI();
-        }
-      }
-
-      window.addEventListener("pointerdown", enableSoundIfBlocked, {
-        passive: true,
-      });
-      window.addEventListener("touchstart", enableSoundIfBlocked, {
-        passive: true,
-      });
-      window.addEventListener("keydown", enableSoundIfBlocked);
 
       // ==================== STARLIGHT & GOLD DUST CANVAS ====================
       (function initStars() {
@@ -814,7 +767,7 @@
         render();
       })();
 
-      // ==================== 53-SECOND BLACK CURTAIN TIMELINE (AUTO OPEN AFTER 2s DELAY) ====================
+      // ==================== 53-SECOND BLACK CURTAIN TIMELINE ====================
       const AUTO_OPEN_DELAY_SEC = 2;
       const TOTAL_SEQUENCE_SEC = 53;
       let mainTimeline = null;
@@ -822,11 +775,6 @@
       function play45SecondSequence() {
         if (mainTimeline) mainTimeline.kill();
         sequenceFinished = false;
-
-        if (bgMusic && bgMusic.paused) {
-          autoplayAttempted = false;
-          autoplayAudioOnPageOpen();
-        }
 
         startVideoPlayback();
 
@@ -852,7 +800,7 @@
             if (bgMusic) {
               bgMusic.pause();
               bgMusic.currentTime = 0;
-              bgMusic.volume = isAudioMuted ? 0 : TARGET_MUSIC_VOLUME;
+              bgMusic.volume = TARGET_MUSIC_VOLUME;
               updateMuteButtonUI();
             }
           },
@@ -868,8 +816,6 @@
             },
             0
           )
-
-          // 1. Open Black Curtains Smoothly (0.0s -> 5.0s)
           .to(
             "#curtain-left",
             {
@@ -906,8 +852,6 @@
             },
             4.55
           )
-
-          // 2. Scene 1: Save the Date (2.6s -> 11.3s)
           .call(
             () => {
               document.getElementById("scene-1").classList.add("is-active");
@@ -948,8 +892,6 @@
             null,
             11.3
           )
-
-          // 3. Scene 2: Couple Names (10.9s -> 21.5s)
           .call(
             () => {
               document.getElementById("scene-2").classList.add("is-active");
@@ -990,8 +932,6 @@
             null,
             21.5
           )
-
-          // 4. Scene 3: Date, Location & Countdown to Feb 26, 2028 (21.1s -> 31.8s)
           .call(
             () => {
               document.getElementById("scene-3").classList.add("is-active");
@@ -1026,8 +966,6 @@
             null,
             31.8
           )
-
-          // 5. Scene 4: Website & Stay Tuned (31.4s -> 41.2s)
           .call(
             () => {
               document.getElementById("scene-4").classList.add("is-active");
@@ -1062,8 +1000,6 @@
             null,
             41.2
           )
-
-          // 6. Smooth Black Curtain Closing (12.0s duration, 41.0s -> 53.0s)
           .set(["#curtain-left", "#curtain-right"], { autoAlpha: 1 }, 41.0)
           .to(
             "#curtain-left",
@@ -1084,11 +1020,9 @@
             41.0
           );
 
-        // 7. Smooth Audio Fade-Out & Stop at 53.0s
         stopMusicSmoothly(TOTAL_SEQUENCE_SEC, 3.5);
       }
 
-      autoplayAudioOnPageOpen();
       gsap.delayedCall(AUTO_OPEN_DELAY_SEC, play45SecondSequence);
     </script>
   </body>
