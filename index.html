@@ -183,7 +183,7 @@
           muted
           playsinline
           webkit-playsinline
-          preload="metadata"
+          preload="auto"
         >
           <source src="./assets/prewed.mp4" type="video/mp4" />
         </video>
@@ -539,7 +539,10 @@
         });
 
         bgVideo.addEventListener("waiting", () => {
-          // Biarkan starlight canvas tetap terlihat saat mobile buffering
+          // Pertahankan visibilitas saat mobile buffering dan coba lanjutkan jika dijeda
+          if (bgVideo.paused && !sequenceFinished) {
+            bgVideo.play().catch(() => {});
+          }
         });
 
         bgVideo.addEventListener("timeupdate", () => {
@@ -609,11 +612,17 @@
       const TARGET_MUSIC_VOLUME = 0.8;
       let isAudioMuted = true;
       let audioFadeTween = null;
+      let userWantsAudio = false;
+      let lastAudioTime = 0;
 
       function updateMuteButtonUI() {
         if (!btnSound) return;
         const isPlayingAudibly =
-          !isAudioMuted && bgMusic && !bgMusic.muted && !bgMusic.paused;
+          userWantsAudio &&
+          !isAudioMuted &&
+          bgMusic &&
+          !bgMusic.muted &&
+          !bgMusic.paused;
         btnSound.innerHTML = isPlayingAudibly
           ? '<i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>'
           : '<i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>';
@@ -627,11 +636,20 @@
           audioFadeTween = null;
         }
         if (shouldPlay) {
+          userWantsAudio = true;
           isAudioMuted = false;
           bgMusic.muted = false;
           bgMusic.volume = TARGET_MUSIC_VOLUME;
           if (bgMusic.ended) {
             bgMusic.currentTime = 0;
+            lastAudioTime = 0;
+          } else if (
+            lastAudioTime > 0 &&
+            Math.abs(bgMusic.currentTime - lastAudioTime) > 1.2
+          ) {
+            try {
+              bgMusic.currentTime = lastAudioTime;
+            } catch (e) {}
           }
           bgMusic
             .play()
@@ -644,10 +662,31 @@
               updateMuteButtonUI();
             });
         } else {
+          userWantsAudio = false;
           isAudioMuted = true;
           bgMusic.muted = true;
           bgMusic.volume = 0;
+          bgMusic.pause();
           updateMuteButtonUI();
+        }
+      }
+
+      function resumeAudioIfInterrupted() {
+        if (!bgMusic || !userWantsAudio || isAudioMuted || sequenceFinished)
+          return;
+        if (bgMusic.ended) return;
+        if (
+          lastAudioTime > 0 &&
+          Math.abs(bgMusic.currentTime - lastAudioTime) > 1.2
+        ) {
+          try {
+            bgMusic.currentTime = lastAudioTime;
+          } catch (e) {}
+        }
+        if (bgMusic.paused) {
+          bgMusic.muted = false;
+          bgMusic.volume = TARGET_MUSIC_VOLUME;
+          bgMusic.play().catch(() => {});
         }
       }
 
@@ -674,6 +713,8 @@
               audioFadeTween.kill();
               audioFadeTween = null;
             }
+            userWantsAudio = false;
+            lastAudioTime = 0;
             bgMusic.pause();
             bgMusic.currentTime = 0;
             bgMusic.volume = TARGET_MUSIC_VOLUME;
@@ -687,21 +728,44 @@
       if (bgMusic) {
         bgMusic.muted = true;
         bgMusic.volume = 0;
+        bgMusic.addEventListener("timeupdate", () => {
+          if (!bgMusic.paused && bgMusic.currentTime > 0) {
+            lastAudioTime = bgMusic.currentTime;
+          }
+        });
         bgMusic.addEventListener("play", updateMuteButtonUI);
-        bgMusic.addEventListener("pause", updateMuteButtonUI);
+        bgMusic.addEventListener("pause", () => {
+          updateMuteButtonUI();
+          if (
+            userWantsAudio &&
+            !isAudioMuted &&
+            !sequenceFinished &&
+            !bgMusic.ended
+          ) {
+            setTimeout(resumeAudioIfInterrupted, 250);
+          }
+        });
         bgMusic.addEventListener("volumechange", updateMuteButtonUI);
-        bgMusic.addEventListener("ended", updateMuteButtonUI);
+        bgMusic.addEventListener("ended", () => {
+          userWantsAudio = false;
+          lastAudioTime = 0;
+          updateMuteButtonUI();
+        });
+        bgMusic.addEventListener("canplay", resumeAudioIfInterrupted);
+        bgMusic.addEventListener("waiting", resumeAudioIfInterrupted);
+        bgMusic.addEventListener("stalled", resumeAudioIfInterrupted);
 
-        // Coba mulai autoplay bersuara sekali saat dimuat; jika diblokir, tetap diam sampai user klik/tap
         bgMusic
           .play()
           .then(() => {
+            userWantsAudio = true;
             bgMusic.muted = false;
             bgMusic.volume = TARGET_MUSIC_VOLUME;
             isAudioMuted = false;
             updateMuteButtonUI();
           })
           .catch(() => {
+            userWantsAudio = false;
             bgMusic.muted = true;
             bgMusic.volume = 0;
             isAudioMuted = true;
@@ -709,12 +773,29 @@
           });
       }
 
+      function unlockAudioOnFirstInteraction() {
+        if (!bgMusic || userWantsAudio || sequenceFinished) return;
+        setAudiblePlayback(true);
+        document.removeEventListener(
+          "touchstart",
+          unlockAudioOnFirstInteraction
+        );
+        document.removeEventListener("click", unlockAudioOnFirstInteraction);
+      }
+      document.addEventListener("touchstart", unlockAudioOnFirstInteraction, {
+        passive: true,
+      });
+      document.addEventListener("click", unlockAudioOnFirstInteraction);
+
       if (btnSound) {
         btnSound.addEventListener("click", function (e) {
           e.stopPropagation();
           if (!bgMusic) return;
           const isCurrentlyAudible =
-            !isAudioMuted && !bgMusic.muted && !bgMusic.paused;
+            userWantsAudio &&
+            !isAudioMuted &&
+            !bgMusic.muted &&
+            !bgMusic.paused;
           setAudiblePlayback(!isCurrentlyAudible);
         });
       }
@@ -798,6 +879,8 @@
               audioFadeTween = null;
             }
             if (bgMusic) {
+              userWantsAudio = false;
+              lastAudioTime = 0;
               bgMusic.pause();
               bgMusic.currentTime = 0;
               bgMusic.volume = TARGET_MUSIC_VOLUME;
