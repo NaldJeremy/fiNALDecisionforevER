@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Save The Date — Ronald &amp; Erika</title>
+
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        --gold-champagne: #e5c88b;
+        --gold-soft: #f7ecd2;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: rgba(0, 0, 0, 0.94);
+        color: var(--gold-soft);
+        overflow: hidden;
+        min-height: 100dvh;
+      }
+
+      .font-editorial {
+        font-family: "Bodoni Moda", serif;
+        line-height: 1.22;
+      }
+      .font-royal {
+        font-family: "Cinzel", serif;
+        line-height: 1.5;
+      }
+      .font-serif-soft {
+        font-family: "Cormorant Garamond", serif;
+        line-height: 1.35;
+      }
+      .font-script {
+        font-family: "Great Vibes", cursive;
+        line-height: 1.35;
+        padding: 0.16em 0.3em;
+        display: inline-block;
+        overflow: visible;
+      }
+
+      .gold-shimmer {
+        background: linear-gradient(
+          115deg,
+          #b69049 12%,
+          #fff6df 35%,
+          #e5c88b 52%,
+          #fff9eb 70%,
+          #a8823b 88%
+        );
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: goldFlow 6s linear infinite;
+      }
+
+      @keyframes goldFlow {
+        to {
+          background-position: 220% center;
+        }
+      }
+
+      .stage-curtain {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 52%;
+        background-color: #08080a;
+        background-image: repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95) 0px,
+            rgba(24, 24, 28, 0.92) 18px,
+            rgba(255, 255, 255, 0.035) 28px,
+            rgba(10, 10, 12, 0.95) 42px,
+            rgba(0, 0, 0, 0.98) 56px
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(20, 20, 24, 0.25) 0%,
+            rgba(0, 0, 0, 0.88) 100%
+          );
+        box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.92),
+          0 0 40px rgba(0, 0, 0, 0.85);
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .stage-curtain-left {
+        left: 0;
+      }
+
+      .stage-curtain-right {
+        right: 0;
+      }
+
+      .luxury-frame {
+        background: linear-gradient(
+          160deg,
+          rgba(0, 0, 0, 0.56) 0%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(229, 200, 139, 0.35);
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 248, 225, 0.14);
+      }
+
+      .countdown-box {
+        background: rgba(0, 0, 0, 0.52);
+        border: 1px solid rgba(229, 200, 139, 0.3);
+        box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.1);
+      }
+
+      .story-stage {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2.5rem 1.25rem;
+        pointer-events: none;
+        overflow: visible;
+        will-change: transform, opacity;
+      }
+
+      .story-stage.is-active {
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <audio
+      id="bg-music"
+      src="./assets/music.mp3"
+      preload="auto"
+      playsinline
+    ></audio>
+
+    <main
+      id="stage-root"
+      class="relative w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-black/75"
+    >
+      <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <video
+          id="bg-prewedding-video"
+          class="w-full h-full object-cover opacity-0 transition-opacity duration-700"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+        >
+          <source src="./assets/prewed.mp4" type="video/mp4" />
+        </video>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65"
+        ></div>
+        <canvas
+          id="starlight-canvas"
+          class="absolute inset-0 w-full h-full"
+        ></canvas>
+      </div>
+
+      <header
+        class="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-4 sm:px-6 py-5 pointer-events-none"
+      >
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="w-6 h-[1px] bg-[#E5C88B]/80"></span>
+          <span
+            class="font-royal text-xs tracking-[0.26em] text-[#F7ECD2] uppercase whitespace-nowrap drop-shadow"
+          >
+            R &amp; E &bull; 2028
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 pointer-events-auto shrink-0">
+          <span
+            id="header-days-badge"
+            class="hidden sm:inline-block font-royal text-xs tracking-[0.18em] text-[#F7ECD2]/90 mr-1 whitespace-nowrap drop-shadow"
+          >
+            --- DAYS TO GO
+          </span>
+
+          <button
+            id="btn-sound"
+            type="button"
+            aria-label="Toggle Mute Audio"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 border border-[#E5C88B]/40 text-[#F7ECD2] backdrop-blur-md hover:border-[#E5C88B] transition cursor-pointer"
+          >
+            <i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>
+          </button>
+        </div>
+      </header>
+
+      <section id="scene-1" class="story-stage z-10">
+        <div
+          class="max-w-xl w-full flex flex-col items-center overflow-visible px-2"
+        >
+          <p
+            class="s1-anim font-serif-soft italic text-xl sm:text-2xl text-[#F7ECD2]/90 max-w-md px-2 mb-6"
+          >
+            Where the ocean meets the sky, our forever begins.
+          </p>
+
+          <h1
+            class="s1-anim font-editorial text-4xl sm:text-6xl tracking-[0.22em] gold-shimmer uppercase select-none"
+          >
+            SAVE
+          </h1>
+          <p
+            class="s1-anim font-script text-5xl sm:text-6xl text-[#F7ECD2]/95 my-1 select-none"
+          >
+            the
+          </p>
+          <h2
+            class="s1-anim font-editorial text-4xl sm:text-6xl tracking-[0.22em] gold-shimmer uppercase select-none"
+          >
+            DATE
+          </h2>
+
+          <p
+            class="s1-anim mt-8 font-serif-soft italic text-lg sm:text-xl tracking-[0.06em] text-[#E5C88B]/90"
+          >
+            #fiNALDecisionforevER
+          </p>
+        </div>
+      </section>
+
+      <section id="scene-2" class="story-stage z-10">
+        <div
+          class="max-w-2xl w-full flex flex-col items-center overflow-visible px-2"
+        >
+          <p
+            class="s2-anim font-royal text-xs sm:text-sm tracking-[0.28em] text-[#E5C88B] uppercase mb-5"
+          >
+            Together With Their Families
+          </p>
+
+          <h2
+            class="s2-anim font-editorial text-6xl sm:text-8xl tracking-[0.06em] gold-shimmer uppercase px-2"
+          >
+            RONALD
+          </h2>
+
+          <div class="s2-anim my-3 flex items-center gap-5 w-52">
+            <span
+              class="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#E5C88B]/65"
+            ></span>
+            <span
+              class="font-serif-soft italic text-4xl sm:text-5xl text-[#E5C88B]"
+              >&amp;</span
+            >
+            <span
+              class="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#E5C88B]/65"
+            ></span>
+          </div>
+
+          <h2
+            class="s2-anim font-editorial text-6xl sm:text-8xl tracking-[0.06em] gold-shimmer uppercase px-2"
+          >
+            ERIKA
+          </h2>
+
+          <p
+            class="s2-anim mt-6 font-royal text-base sm:text-lg tracking-[0.26em] text-[#F7ECD2]/90 uppercase"
+          >
+            Are Getting Married
+          </p>
+        </div>
+      </section>
+
+      <section id="scene-3" class="story-stage z-10">
+        <div
+          class="luxury-frame s3-anim max-w-md w-full rounded-2xl px-4 sm:px-6 py-6 flex flex-col items-center overflow-visible"
+        >
+          <div
+            class="w-10 h-10 rounded-full border border-[#E5C88B]/45 bg-black/50 flex items-center justify-center mb-3"
+          >
+            <i data-lucide="calendar-heart" class="w-5 h-5 text-[#E5C88B]"></i>
+          </div>
+
+          <p
+            class="font-royal text-[11px] tracking-[0.26em] text-[#E5C88B] uppercase mb-1.5"
+          >
+            Counting Down To The Day
+          </p>
+
+          <h3
+            class="font-editorial text-2xl sm:text-3xl tracking-[0.08em] text-[#FFF8E7] uppercase"
+          >
+            FEBRUARY 26, 2028
+          </h3>
+
+          <p
+            class="font-serif-soft italic text-lg sm:text-xl text-[#E5C88B] mt-1 mb-4"
+          >
+            BALI &bull; INDONESIA
+          </p>
+
+          <div class="grid grid-cols-4 gap-2 w-full mb-4">
+            <div
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
+            >
+              <span
+                id="cd-days"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
+                >000</span
+              >
+              <span
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
+                >Days</span
+              >
+            </div>
+            <div
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
+            >
+              <span
+                id="cd-hours"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
+                >00</span
+              >
+              <span
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
+                >Hours</span
+              >
+            </div>
+            <div
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
+            >
+              <span
+                id="cd-mins"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
+                >00</span
+              >
+              <span
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
+                >Mins</span
+              >
+            </div>
+            <div
+              class="countdown-box rounded-xl py-2 px-1 flex flex-col items-center"
+            >
+              <span
+                id="cd-secs"
+                class="font-editorial text-xl sm:text-2xl gold-shimmer font-semibold"
+                >00</span
+              >
+              <span
+                class="font-royal text-[9px] tracking-[0.16em] text-[#F7ECD2]/75 uppercase mt-0.5"
+                >Secs</span
+              >
+            </div>
+          </div>
+
+          <p
+            class="font-serif-soft text-base sm:text-lg text-[#F7ECD2]/85 max-w-xs"
+          >
+            An intimate celebration under the night sky and coastal breeze,
+            welcoming the chapter of our forever.
+          </p>
+        </div>
+      </section>
+
+      <section id="scene-4" class="story-stage z-10">
+        <div>
+          <p
+            class="font-royal text-3xl sm:text-5xl tracking-[0.2em] gold-shimmer uppercase font-bold mb-6"
+          >
+            SEE YOU THERE!
+          </p>
+
+          <div
+            id="details-card"
+            class="hidden mt-2 pt-6 border-t border-[#E5C88B]/25 w-full text-left space-y-3 text-sm sm:text-base text-[#F7ECD2]/90"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-royal text-xs tracking-widest text-[#E5C88B] uppercase"
+                >Date</span
+              >
+              <span>Saturday, February 26, 2028</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-royal text-xs tracking-widest text-[#E5C88B] uppercase"
+                >Countdown</span
+              >
+              <span id="milestone-countdown-text">Calculating...</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-royal text-xs tracking-widest text-[#E5C88B] uppercase"
+                >Location</span
+              >
+              <span>BALI - INDONESIA</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-royal text-xs tracking-widest text-[#E5C88B] uppercase"
+                >Status</span
+              >
+              <span>In Development &bull; Stay Tuned</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="curtain-system"
+        aria-hidden="true"
+        class="fixed inset-0 z-20 overflow-hidden pointer-events-none"
+      >
+        <div id="curtain-left" class="stage-curtain stage-curtain-left"></div>
+        <div id="curtain-right" class="stage-curtain stage-curtain-right"></div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+
+      // ==================== PREWEDDING VIDEO BACKGROUND HANDLER ====================
+      const bgVideo = document.getElementById("bg-prewedding-video");
+      const VIDEO_START_SEC = 4;
+      const VIDEO_CLIP_DURATION = 53;
+      const VIDEO_END_SEC = VIDEO_START_SEC + VIDEO_CLIP_DURATION;
+      const SLOW_MO_RATE = 0.62;
+      let sequenceFinished = false;
+      let videoReadyToSeek = false;
+
+      function applySlowMotion() {
+        if (!bgVideo) return;
+        try {
+          bgVideo.defaultPlaybackRate = SLOW_MO_RATE;
+          if (bgVideo.playbackRate !== SLOW_MO_RATE) {
+            bgVideo.playbackRate = SLOW_MO_RATE;
+          }
+        } catch (e) {}
+      }
+
+      function seekPreweddingToStart() {
+        if (!bgVideo || videoReadyToSeek) return;
+        if (
+          bgVideo.readyState >= 2 &&
+          Number.isFinite(bgVideo.duration) &&
+          bgVideo.duration > VIDEO_START_SEC
+        ) {
+          try {
+            bgVideo.currentTime = VIDEO_START_SEC;
+            videoReadyToSeek = true;
+          } catch (e) {}
+        }
+      }
+
+      function revealVideoSmoothly() {
+        if (!bgVideo || bgVideo.readyState < 2) return;
+        bgVideo.classList.remove("opacity-0");
+        bgVideo.classList.add("opacity-80");
+      }
+
+      function startVideoPlayback() {
+        if (!bgVideo || sequenceFinished) return;
+        bgVideo.muted = true;
+        applySlowMotion();
+        seekPreweddingToStart();
+        bgVideo
+          .play()
+          .then(() => {
+            revealVideoSmoothly();
+          })
+          .catch(() => {});
+      }
+
+      function initPreweddingVideo() {
+        if (!bgVideo) return;
+        bgVideo.muted = true;
+        applySlowMotion();
+
+        bgVideo.addEventListener("loadedmetadata", () => {
+          applySlowMotion();
+          seekPreweddingToStart();
+        });
+
+        bgVideo.addEventListener("loadeddata", () => {
+          applySlowMotion();
+          seekPreweddingToStart();
+          revealVideoSmoothly();
+          if (bgVideo.paused && !sequenceFinished) {
+            bgVideo.play().catch(() => {});
+          }
+        });
+
+        bgVideo.addEventListener("canplay", () => {
+          applySlowMotion();
+          seekPreweddingToStart();
+          revealVideoSmoothly();
+          if (bgVideo.paused && !sequenceFinished) {
+            bgVideo.play().catch(() => {});
+          }
+        });
+
+        bgVideo.addEventListener("playing", () => {
+          applySlowMotion();
+          revealVideoSmoothly();
+        });
+
+        bgVideo.addEventListener("waiting", () => {
+          // Biarkan starlight canvas tetap terlihat saat mobile buffering
+        });
+
+        bgVideo.addEventListener("timeupdate", () => {
+          applySlowMotion();
+          const effectiveEnd = Number.isFinite(bgVideo.duration)
+            ? Math.min(VIDEO_END_SEC, bgVideo.duration)
+            : VIDEO_END_SEC;
+
+          if (bgVideo.currentTime >= effectiveEnd || bgVideo.ended) {
+            bgVideo.pause();
+          }
+        });
+
+        bgVideo.addEventListener("error", () => {
+          bgVideo.classList.remove("opacity-80");
+          bgVideo.classList.add("opacity-0");
+        });
+
+        bgVideo.load();
+      }
+
+      initPreweddingVideo();
+
+      // ==================== REAL-TIME COUNTDOWN TO FEB 26, 2028 ====================
+      const targetWeddingDate = new Date("2028-02-26T00:00:00+08:00").getTime();
+      const cdDaysEl = document.getElementById("cd-days");
+      const cdHoursEl = document.getElementById("cd-hours");
+      const cdMinsEl = document.getElementById("cd-mins");
+      const cdSecsEl = document.getElementById("cd-secs");
+      const headerDaysBadge = document.getElementById("header-days-badge");
+      const milestoneCountdownText = document.getElementById(
+        "milestone-countdown-text"
+      );
+
+      function updateWeddingCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetWeddingDate - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (cdDaysEl) cdDaysEl.textContent = String(days).padStart(3, "0");
+        if (cdHoursEl) cdHoursEl.textContent = String(hours).padStart(2, "0");
+        if (cdMinsEl) cdMinsEl.textContent = String(mins).padStart(2, "0");
+        if (cdSecsEl) cdSecsEl.textContent = String(secs).padStart(2, "0");
+
+        if (headerDaysBadge) {
+          headerDaysBadge.textContent = `${days} DAYS TO GO`;
+        }
+        if (milestoneCountdownText) {
+          milestoneCountdownText.textContent = `${days}d ${String(
+            hours
+          ).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(
+            secs
+          ).padStart(2, "0")}s`;
+        }
+      }
+
+      updateWeddingCountdown();
+      setInterval(updateWeddingCountdown, 1000);
+
+      // ==================== LOCAL AUDIO ENGINE ====================
+      const bgMusic = document.getElementById("bg-music");
+      const btnSound = document.getElementById("btn-sound");
+      const TARGET_MUSIC_VOLUME = 0.8;
+      let isAudioMuted = true;
+      let audioFadeTween = null;
+
+      function updateMuteButtonUI() {
+        if (!btnSound) return;
+        const isPlayingAudibly =
+          !isAudioMuted && bgMusic && !bgMusic.muted && !bgMusic.paused;
+        btnSound.innerHTML = isPlayingAudibly
+          ? '<i data-lucide="volume-2" class="w-4 h-4 text-[#E5C88B]"></i>'
+          : '<i data-lucide="volume-x" class="w-4 h-4 text-[#E5C88B]"></i>';
+        lucide.createIcons();
+      }
+
+      function setAudiblePlayback(shouldPlay) {
+        if (!bgMusic) return;
+        if (audioFadeTween) {
+          audioFadeTween.kill();
+          audioFadeTween = null;
+        }
+        if (shouldPlay) {
+          isAudioMuted = false;
+          bgMusic.muted = false;
+          bgMusic.volume = TARGET_MUSIC_VOLUME;
+          if (bgMusic.ended) {
+            bgMusic.currentTime = 0;
+          }
+          bgMusic
+            .play()
+            .then(() => {
+              updateMuteButtonUI();
+            })
+            .catch(() => {
+              isAudioMuted = true;
+              bgMusic.muted = true;
+              updateMuteButtonUI();
+            });
+        } else {
+          isAudioMuted = true;
+          bgMusic.muted = true;
+          bgMusic.volume = 0;
+          updateMuteButtonUI();
+        }
+      }
+
+      function stopMusicSmoothly(atTime, fadeDuration = 3.5) {
+        if (!bgMusic || !mainTimeline) return;
+        const fadeStart = Math.max(0, atTime - fadeDuration);
+        mainTimeline.call(
+          () => {
+            if (!bgMusic || bgMusic.paused || bgMusic.muted || isAudioMuted)
+              return;
+            if (audioFadeTween) audioFadeTween.kill();
+            audioFadeTween = gsap.to(bgMusic, {
+              volume: 0,
+              duration: fadeDuration,
+              ease: "sine.inOut",
+            });
+          },
+          null,
+          fadeStart
+        );
+        mainTimeline.call(
+          () => {
+            if (audioFadeTween) {
+              audioFadeTween.kill();
+              audioFadeTween = null;
+            }
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+            bgMusic.volume = TARGET_MUSIC_VOLUME;
+            updateMuteButtonUI();
+          },
+          null,
+          atTime
+        );
+      }
+
+      if (bgMusic) {
+        bgMusic.muted = true;
+        bgMusic.volume = 0;
+        bgMusic.addEventListener("play", updateMuteButtonUI);
+        bgMusic.addEventListener("pause", updateMuteButtonUI);
+        bgMusic.addEventListener("volumechange", updateMuteButtonUI);
+        bgMusic.addEventListener("ended", updateMuteButtonUI);
+
+        // Coba mulai autoplay bersuara sekali saat dimuat; jika diblokir, tetap diam sampai user klik/tap
+        bgMusic
+          .play()
+          .then(() => {
+            bgMusic.muted = false;
+            bgMusic.volume = TARGET_MUSIC_VOLUME;
+            isAudioMuted = false;
+            updateMuteButtonUI();
+          })
+          .catch(() => {
+            bgMusic.muted = true;
+            bgMusic.volume = 0;
+            isAudioMuted = true;
+            updateMuteButtonUI();
+          });
+      }
+
+      if (btnSound) {
+        btnSound.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (!bgMusic) return;
+          const isCurrentlyAudible =
+            !isAudioMuted && !bgMusic.muted && !bgMusic.paused;
+          setAudiblePlayback(!isCurrentlyAudible);
+        });
+      }
+
+      // ==================== STARLIGHT & GOLD DUST CANVAS ====================
+      (function initStars() {
+        const canvas = document.getElementById("starlight-canvas");
+        const ctx = canvas.getContext("2d");
+        let width, height;
+        const particles = [];
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+
+        for (let i = 0; i < 70; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2 + 0.5,
+            alpha: Math.random(),
+            delta:
+              (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+            driftY: -(Math.random() * 0.22 + 0.04),
+          });
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.alpha += p.delta;
+            if (p.alpha >= 1 || p.alpha <= 0.15) p.delta *= -1;
+            p.y += p.driftY;
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(247, 236, 210, ${p.alpha})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(render);
+        }
+        render();
+      })();
+
+      // ==================== 53-SECOND BLACK CURTAIN TIMELINE ====================
+      const AUTO_OPEN_DELAY_SEC = 2;
+      const TOTAL_SEQUENCE_SEC = 53;
+      let mainTimeline = null;
+
+      function play45SecondSequence() {
+        if (mainTimeline) mainTimeline.kill();
+        sequenceFinished = false;
+
+        startVideoPlayback();
+
+        const detailsCard = document.getElementById("details-card");
+        if (detailsCard) detailsCard.classList.add("hidden");
+
+        gsap.set("#curtain-left", { xPercent: 0, autoAlpha: 1 });
+        gsap.set("#curtain-right", { xPercent: 0, autoAlpha: 1 });
+        gsap.set(".story-stage", { autoAlpha: 0, y: 26, scale: 0.985 });
+        gsap.set(".story-stage", { className: "story-stage z-10" });
+
+        const progressTracker = { sec: 0 };
+
+        mainTimeline = gsap.timeline({
+          defaults: { ease: "sine.inOut" },
+          onComplete: () => {
+            sequenceFinished = true;
+            if (bgVideo) bgVideo.pause();
+            if (audioFadeTween) {
+              audioFadeTween.kill();
+              audioFadeTween = null;
+            }
+            if (bgMusic) {
+              bgMusic.pause();
+              bgMusic.currentTime = 0;
+              bgMusic.volume = TARGET_MUSIC_VOLUME;
+              updateMuteButtonUI();
+            }
+          },
+        });
+
+        mainTimeline
+          .to(
+            progressTracker,
+            {
+              sec: TOTAL_SEQUENCE_SEC,
+              duration: TOTAL_SEQUENCE_SEC,
+              ease: "none",
+            },
+            0
+          )
+          .to(
+            "#curtain-left",
+            {
+              xPercent: -102,
+              duration: 4.5,
+              ease: "power2.inOut",
+            },
+            0.1
+          )
+          .to(
+            "#curtain-left",
+            {
+              autoAlpha: 0,
+              duration: 0.45,
+              ease: "sine.out",
+            },
+            4.55
+          )
+          .to(
+            "#curtain-right",
+            {
+              xPercent: 102,
+              duration: 4.5,
+              ease: "power2.inOut",
+            },
+            0.1
+          )
+          .to(
+            "#curtain-right",
+            {
+              autoAlpha: 0,
+              duration: 0.45,
+              ease: "sine.out",
+            },
+            4.55
+          )
+          .call(
+            () => {
+              document.getElementById("scene-1").classList.add("is-active");
+            },
+            null,
+            2.6
+          )
+          .to(
+            "#scene-1",
+            { autoAlpha: 1, y: 0, scale: 1, duration: 1.6, ease: "power2.out" },
+            2.6
+          )
+          .from(
+            ".s1-anim",
+            {
+              y: 24,
+              opacity: 0,
+              stagger: 0.32,
+              duration: 1.5,
+              ease: "power2.out",
+            },
+            2.8
+          )
+          .to(
+            "#scene-1",
+            {
+              autoAlpha: 0,
+              y: -28,
+              scale: 0.98,
+              duration: 1.6,
+              ease: "sine.inOut",
+            },
+            9.7
+          )
+          .call(
+            () =>
+              document.getElementById("scene-1").classList.remove("is-active"),
+            null,
+            11.3
+          )
+          .call(
+            () => {
+              document.getElementById("scene-2").classList.add("is-active");
+            },
+            null,
+            10.9
+          )
+          .to(
+            "#scene-2",
+            { autoAlpha: 1, y: 0, scale: 1, duration: 1.6, ease: "power2.out" },
+            10.9
+          )
+          .from(
+            ".s2-anim",
+            {
+              y: 26,
+              opacity: 0,
+              stagger: 0.36,
+              duration: 1.5,
+              ease: "power2.out",
+            },
+            11.1
+          )
+          .to(
+            "#scene-2",
+            {
+              autoAlpha: 0,
+              y: -28,
+              scale: 0.98,
+              duration: 1.6,
+              ease: "sine.inOut",
+            },
+            19.9
+          )
+          .call(
+            () =>
+              document.getElementById("scene-2").classList.remove("is-active"),
+            null,
+            21.5
+          )
+          .call(
+            () => {
+              document.getElementById("scene-3").classList.add("is-active");
+            },
+            null,
+            21.1
+          )
+          .to(
+            "#scene-3",
+            { autoAlpha: 1, y: 0, scale: 1, duration: 1.6, ease: "power2.out" },
+            21.1
+          )
+          .from(
+            ".s3-anim",
+            { y: 26, opacity: 0, duration: 1.6, ease: "power2.out" },
+            21.3
+          )
+          .to(
+            "#scene-3",
+            {
+              autoAlpha: 0,
+              y: -28,
+              scale: 0.98,
+              duration: 1.6,
+              ease: "sine.inOut",
+            },
+            30.2
+          )
+          .call(
+            () =>
+              document.getElementById("scene-3").classList.remove("is-active"),
+            null,
+            31.8
+          )
+          .call(
+            () => {
+              document.getElementById("scene-4").classList.add("is-active");
+            },
+            null,
+            31.4
+          )
+          .to(
+            "#scene-4",
+            { autoAlpha: 1, y: 0, scale: 1, duration: 1.8, ease: "power2.out" },
+            31.4
+          )
+          .from(
+            ".s4-anim",
+            { y: 26, opacity: 0, duration: 1.8, ease: "power2.out" },
+            31.6
+          )
+          .to(
+            "#scene-4",
+            {
+              autoAlpha: 0,
+              y: -20,
+              scale: 0.985,
+              duration: 1.3,
+              ease: "sine.inOut",
+            },
+            39.9
+          )
+          .call(
+            () =>
+              document.getElementById("scene-4").classList.remove("is-active"),
+            null,
+            41.2
+          )
+          .set(["#curtain-left", "#curtain-right"], { autoAlpha: 1 }, 41.0)
+          .to(
+            "#curtain-left",
+            {
+              xPercent: 0,
+              duration: 12.0,
+              ease: "power2.inOut",
+            },
+            41.0
+          )
+          .to(
+            "#curtain-right",
+            {
+              xPercent: 0,
+              duration: 12.0,
+              ease: "power2.inOut",
+            },
+            41.0
+          );
+
+        stopMusicSmoothly(TOTAL_SEQUENCE_SEC, 3.5);
+      }
+
+      gsap.delayedCall(AUTO_OPEN_DELAY_SEC, play45SecondSequence);
+    </script>
+  </body>
+</html>
